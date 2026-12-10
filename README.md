@@ -1,54 +1,45 @@
-# Interrupt Highlight 1.0.1
+# Interrupt Highlight 1.1.0
 
-Interrupt Highlight is a World of Warcraft Retail addon that highlights your ready true interrupt when a watched enemy casts an interruptible spell. It supports action bars and Blizzard's Cooldown Manager.
+## Polski
 
-## Features
+Interrupt Highlight podświetla zdolności i rozpoznawane makra, gdy przeciwnik rzuca zaklęcie. Jedno archiwum obsługuje WoW Retail i Forever. Addon działa samodzielnie.
 
-- **Target only** watches your current target. **All visible enemies** also watches enemies with active nameplates.
-- Optional **Only in range** gating uses the casting enemy's unit token and updates during the cast.
-- Cooldown-ready gating ignores the global cooldown.
-- Three styles: Classic WoW Glow, Modern WoW Glow, and Blizzard Assisted Highlight.
-- Adjustable glow color and size (0–150%), a five-second appearance preview, and a draggable minimap button.
-- Automatic startup discovery, cache recovery, and a manual action-bar scan.
-- A focus macro generator with Create, Refresh, Update, Modified, and Restore states.
-- A macro-only catalog of known targetable stuns: Asphyxiate, Mighty Bash, Maim, Fel Eruption, Intimidation, Hammer of Justice, Cheap Shot, Kidney Shot, and Storm Bolt.
+### Instalacja
 
-## Installation and setup
+1. Zamknij klienta gry i wypakuj katalog `InterruptHighlight` do `Interface/AddOns` wybranego klienta, czyli pod `_retail_` lub `_forever_`. Przy aktualizacji zachowaj kopię poprzedniego katalogu addonu.
+2. Uruchom grę i otwórz ustawienia przez `/ih` lub ikonę minimapy. Dotychczasowe ustawienia każdego klienta zostaną wczytane automatycznie.
 
-Extract `InterruptHighlight/` into `_retail_/Interface/AddOns/`. Keep the folder name unchanged, then restart WoW or reload the UI. Open settings with `/ih` or left-click the minimap icon. Right-click the icon to toggle highlighting.
+### Korzystanie
 
-For action bars, place your interrupt or its generated macro on a bar. If a custom bar loads late, use `/ih scan` outside combat. For Cooldown Manager, enable Blizzard's Cooldown Manager, display your interrupt there, and enable **Highlight Cooldown Manager** in Interrupt Highlight.
+- Wybierz wykrywanie aktualnego celu lub wszystkich widocznych przeciwników. Włącz „Tylko w zasięgu”, jeśli podświetlenie ma uwzględniać zasięg zdolności.
+- Dostosuj styl, kolor i rozmiar podświetlenia. Przerwania (True Interrupt) i ogłuszenia zatrzymujące rzucanie (Cast Stop) są podświetlane niezależnie na paskach akcji i w Blizzard Cooldown Managerze. Opcja potencjalnych Cast Stop pozwala podświetlać ogłuszenie przy nieznanej podatności celu.
+- Otwórz generator makr focus w ustawieniach. Poza walką możesz utworzyć makro dla obsługiwanej zdolności, przeciągnąć jego ikonę na pasek i wrócić do ustawień. Na Forever generator uwzględnia rangi zaklęć.
+- Wybierz polski lub angielski oraz motyw Standard, Forever lub Automatyczny. Motyw Automatyczny wybiera Standard w Retail i motyw Forever w kliencie Forever. Użyj `/ih scan`, aby ponownie przeskanować paski akcji, lub `/ih test`, aby uruchomić podgląd podświetlenia.
 
-## Focus macros
+**Zgodność.** Retail 12.1.0, 12.1.5 i 12.1.7 oraz Forever 1.60.1.
 
-Settings list detected interrupts and supported stuns known in your spellbook. These optional character-specific focus macros first cast the ability on a valid hostile Focus target without changing your current target. If no valid Focus exists, the macro temporarily uses Focus to remember your current target, selects an enemy, casts the interrupt or stun, restores your previous target, clears the temporary Focus, and resumes auto-attack.
+**Ograniczenie wydania.** Cast Stop na Forever pozostaje nieprzetestowany w rzeczywistej rozgrywce z powodu braku wyuczonego ogłuszenia na testowanej postaci.
 
-The addon does not automatically execute macros or place them on an action bar. Explicitly choose **Create macro**, then drag the spell icon onto an action bar. Review the generated body before use; you must press the macro yourself.
+## English
 
-**Refresh macro** reapplies the current body and icon to a ready macro in place. **Update macro** updates a recognized generated macro. A manually edited owned macro is marked **Modified** and requires an explicit **Restore generated macro** click to replace its contents. Unrelated macros are not overwritten; macros are not deleted automatically. Macro editing and dragging are unavailable in combat and remain subject to the game's macro slot and length limits.
+Interrupt Highlight highlights abilities and recognized macros when an enemy is casting. One archive supports WoW Retail and Forever. The addon is standalone.
 
-Stun candidates are for macro generation only. Catalog membership never grants runtime interrupt highlighting, and a stun may not affect a particular enemy.
+### Installation
 
-## Commands
+1. Close the game client and extract the `InterruptHighlight` folder into `Interface/AddOns` under `_retail_` or `_forever_`. When upgrading, keep a copy of the previous addon folder.
+2. Start the game and open settings with `/ih` or the minimap icon. Your existing settings for each client load automatically.
 
-- `/ih` or `/interrupthighlight` — open settings.
-- `/ih scan` — run a bounded action-bar scan; combat requests wait until combat ends.
-- `/ih on` / `/ih off` — enable or disable highlighting.
-- `/ih status` — show current settings and discovery status.
-- `/ih test` — preview the selected glow for five seconds; this is an appearance preview, not a readiness indicator.
-- `/ih color R G B` — set RGB values from 0 to 1.
-- `/ih reset` — restore default settings.
+### Usage
 
-## Performance and compatibility
+- Choose current-target or all-visible-enemy detection. Enable Only in range to check ability range before highlighting.
+- Customize glow style, color, and size. True Interrupt and Cast Stop highlight independently on action bars and in Blizzard’s Cooldown Manager. Potential Cast Stops can highlight a stun when the target’s susceptibility is unknown.
+- Open the focus macro generator from settings. Outside combat, create a macro for a supported ability, drag its icon to an action bar, and return to settings. The generator supports spell ranks on Forever.
+- Choose Polish or English and the Standard, Forever, or Automatic theme. Automatic selects Standard on Retail and the Forever theme on Forever. Use `/ih scan` to rescan action bars or `/ih test` to preview highlighting.
 
-Global action-button discovery is bounded to 10,000 visited frames and runs on startup or explicit scans, including a preview's discovery fallback. Recovery and action-bar events refresh caches. There is no continuous global frame scanning. While watched casts are active, a throttled 0.20-second update refreshes range and cooldown gates; it stops while idle.
+**Compatibility.** Retail 12.1.0, 12.1.5, and 12.1.7, plus Forever 1.60.1.
 
-Cooldown Manager discovery uses active viewer item pools. Its cache rebuilds outside combat, defers combat requests, skips secret or inaccessible spell IDs, and clears when Blizzard's viewer is disabled. Cast interruptibility, cooldown readiness, and spell range use renderer alpha gates for restricted values. Unsupported or unavailable readiness/range data hides the glow.
+**Release limitation.** Cast Stop on Forever remains untested in actual gameplay because the test character had no learned stun.
 
-Retail 12.1.5 and 12.1.0 (Interface 120105, 120100). Version 1.0.1 is a compatibility metadata update; highlighting, appearance, options, focus macros, and runtime behavior are unchanged from 1.0.0. Standalone, with no bundled addon libraries or EllesmereUI dependency. Blizzard UI components are provided by the game. Third-party action bars are discovered through standard action-slot metadata; unusual or late-created buttons may require a manual scan. All-visible mode depends on active nameplates and does not detect every enemy in the area. The addon highlights opportunities; it does not choose or interrupt a target automatically.
+## Licencja / License
 
-The supplied icon is used by the addon listing and minimap button. Blizzard texture paths and atlas names refer to resources already in the game client.
-
-## License
-
-MIT for the project's own code. See `LICENSE`.
+Kod addonu / Addon code — [MIT](LICENSE). Source Sans Pro — [SIL Open Font License 1.1](Media/SourceSansPro-OFL.txt).

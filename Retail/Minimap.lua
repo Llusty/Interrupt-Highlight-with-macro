@@ -1,4 +1,5 @@
 local _, IH = ...
+if IH.client ~= "Retail" then return end
 
 local function Position(button)
     local angle = math.rad(IH.db.minimap.angle or 220)
@@ -20,11 +21,16 @@ function IH:InitializeMinimap()
     button:SetScript("OnClick", function(_, mouseButton)
         if mouseButton == "RightButton" then IH:SetEnabled(not IH.db.enabled) else IH:OpenOptions() end
     end)
+    local theme = IH.UITheme
     button:SetScript("OnEnter", function(self)
-        GameTooltip:SetOwner(self, "ANCHOR_LEFT"); GameTooltip:AddLine("Interrupt Highlight")
-        GameTooltip:AddLine("Left-click: options", 1, 1, 1); GameTooltip:AddLine("Right-click: enable/disable", 1, 1, 1); GameTooltip:Show()
+        local tooltip = theme.GetTooltip(self, "ANCHOR_LEFT")
+        if not tooltip then return end
+        tooltip:AddLine("Interrupt Highlight")
+        tooltip:AddLine(IH.L("Left-click: Open settings"), 1, 1, 1)
+        tooltip:AddLine(IH.L("Right-click: Toggle highlighting"), 1, 1, 1)
+        theme.ShowTooltip(tooltip)
     end)
-    button:SetScript("OnLeave", GameTooltip_Hide)
+    button:SetScript("OnLeave", theme.HideTooltip)
     button:RegisterForDrag("LeftButton")
     button:SetScript("OnDragStart", function(self) self:SetScript("OnUpdate", function()
         local mx, my = Minimap:GetCenter(); local scale = Minimap:GetEffectiveScale()

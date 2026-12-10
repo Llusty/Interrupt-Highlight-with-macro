@@ -1,22 +1,36 @@
-## Interface: 120105, 120100
+## Interface: 120107, 120105, 120100, 16001
 ## Title: Interrupt Highlight
-## Notes: Highlights ready interrupts when an enemy is casting an interruptible spell.
+## Notes: True Interrupt and Cast Stop highlighting for Retail and Forever.
 ## Author: Interrupt Highlight contributors
-## Version: 1.0.1
-## SavedVariables: InterruptHighlightDB
-## Dependencies: Blizzard_ActionBar
+## Version: 1.1.0
+## SavedVariables: InterruptHighlightDB, InterruptHighlightForeverTestDB
+## SavedVariablesPerCharacter: InterruptHighlightForeverCharacterDB
+## OptionalDeps: Blizzard_ActionBar
 ## IconTexture: Interface\AddOns\InterruptHighlight\Media\icon
 ## Category-enUS: Combat
-## Category-deDE: Kampf
-## Category-frFR: Combat
-## Category-esES: Combate
 ## X-License: MIT
-## X-Website: https://www.curseforge.com/wow/addons/interrupt-highlight
 
-Core.lua
-Detection.lua
-GlowRenderer.lua
-CooldownManager.lua
+Client.lua
 MacroManager.lua
-Options.lua
-Minimap.lua
+Retail\Core.lua
+Retail\Detection.lua
+Retail\GlowRenderer.lua
+Retail\CooldownManager.lua
+Retail\MacroManager.lua
+Retail\Options.lua
+Retail\Minimap.lua
+Forever\Core.lua
+Forever\Catalog.lua
+Forever\MacroCatalog.lua
+Forever\MacroManager.lua
+Forever\ManualResolver.lua
+Forever\Qualification.lua
+Forever\Glow.lua
+Forever\CooldownManager.lua
+Forever\Runtime.lua
+Forever\Diagnostics.lua
+Forever\Minimap.lua
+UI\Locale.lua
+UI\UITheme.lua
+UI\Options.lua
+UI\MacroOptions.lua
